@@ -32,6 +32,14 @@ Example request: “Adopt VCA in this repository. Read its specification and sof
 
 The specification is authoritative. Adoption templates are practical, non-normative translations of it; they do not supersede it. The software engineering profile is the first normative domain profile. Other domains are possible future work.
 
+## Practical experience, costs and limitations
+
+VCA formalizes practices that have produced very positive results in our own AI-assisted software engineering work. In our experience with these practices, we have not encountered systematic failures attributable to the approach. This is a report of practical experience, not a controlled study or independent benchmark of the specification.
+
+The principal direct costs are additional execution time and token consumption. Incremental verification, negative controls and targeted mutation testing require additional reasoning, tool execution and test runs. The magnitude of this overhead varies with the task, model and environment; VCA recommends proportionate verification rather than unnecessary ceremony. Any savings from avoided rework are context-dependent.
+
+VCA does not guarantee correctness, absence of defects, or reliable adherence to the specification. Agents may misunderstand requirements, omit steps, produce inadequate verification, or misinterpret evidence. Even faithful execution cannot establish correctness beyond the scope and quality of the available verification. These limitations apply equally to copied and adapted agent instructions. VCA is intended to improve reliability and make the basis for confidence more explicit, not to eliminate the possibility of failure or replace appropriate independent review.
+
 ## Scope
 
 VCA is currently documentation only. There is no runtime, dependency, agent plugin, executable enforcement mechanism or planned requirement to build one. Possible future tooling is described in [ROADMAP.md](ROADMAP.md).

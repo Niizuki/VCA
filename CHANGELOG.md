@@ -11,3 +11,7 @@
 - First domain profile: software engineering, incremental TDD and targeted test effectiveness.
 - Direct and adaptive adoption guidance, copy-ready templates and an illustrative AGENTS.md example.
 - Explicit authorization and isolation boundaries; future implementation is optional and uncommitted.
+
+### Documentation clarification
+
+- Documented practical experience, additional time and token costs, and the absence of correctness or agent-adherence guarantees in the README.
