@@ -23,7 +23,8 @@ VCA can be adopted through instructions today. Orchestration-level gates and env
 - [ ] Relevant baseline established or limitations recorded.
 - [ ] Positive and meaningful negative evidence collected where applicable.
 - [ ] Challenge isolation and final integrity established where applicable.
-- [ ] Verification effort proportionate; redundant work avoided without weakening material evidence.
+- [ ] Verification selected for meaningful evidence, not minimized for count, time or tokens; material evidence preserved.
+- [ ] Any test retirement authorized, justified by obsolescence or verified equivalent coverage, documented and regression-checked.
 - [ ] Exceptions, failures and remaining uncertainty disclosed.
 - [ ] Claims supported by actual evidence.
 
