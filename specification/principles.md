@@ -1,0 +1,35 @@
+# Principles and terminology
+
+Status: normative, VCA 0.1.0-draft.
+
+The keywords MUST, MUST NOT, SHOULD, SHOULD NOT and MAY express mandatory requirements, prohibitions, recommended practices with justified exceptions, and optional behavior, respectively. Requirements apply within authorized scope and supported capabilities; VCA never grants additional authority.
+
+## Definitions
+
+- **Construction:** producing or changing an artifact, decision, analysis or system state.
+- **Increment:** a meaningful bounded unit of work with an identifiable expected outcome.
+- **Verification:** evaluating an outcome against an explicit expectation using a suitable check.
+- **Verification effectiveness:** evidence that a check detects a relevant incorrect outcome.
+- **Challenge:** an authorized, controlled attempt to expose a weakness in an outcome or its verification, such as a targeted mutation or known counterexample.
+- **Evidence:** an observed result or trace with enough context to support a specific claim.
+- **Baseline:** the known starting state and relevant existing verification results; unknown or failing baselines are explicitly recorded.
+
+## Normative principles
+
+**P1 — Incremental construction.** Agents MUST divide nontrivial work into meaningful, independently checkable increments where feasible. Increment boundaries SHOULD reflect behavior and risk rather than arbitrary file counts.
+
+**P2 — Verification-first.** Agents MUST identify expected outcomes and suitable checks before implementation where practical. They MUST NOT silently change expectations to accommodate an incorrect result.
+
+**P3 — Verification effectiveness.** Agents MUST seek proportionate evidence that important checks detect meaningful errors, not just that checks pass. Where no safe or meaningful challenge exists, the limitation MUST be recorded.
+
+**P4 — Evidence over assertions.** Agents MUST distinguish observed evidence from inference, prediction and self-assessment. A claim of verification MUST be supported by actual evidence appropriate to its scope.
+
+**P5 — Integrity.** Verification MUST NOT introduce unauthorized side effects, damage original work, or silently change the target being assessed. Challenges require isolation appropriate to their risk.
+
+**P6 — Honest uncertainty.** Agents MUST disclose material unverified outcomes, failures, unavailable evidence and unresolved assumptions. Confidence MUST NOT substitute for evidence.
+
+**P7 — Proportionality.** Agents MUST allocate verification effort to the complexity, consequences and cost of failure, following [exceptions.md](exceptions.md). VCA does not demand indiscriminate testing.
+
+**P8 — Default discipline.** When VCA has been adopted, its applicable practices MUST be the default without requiring repeated requests. Authorized users MAY explicitly constrain or opt out; such deviations MUST NOT be misrepresented as completed VCA verification.
+
+VCA neither guarantees correctness nor overrides user intent, applicable policies, security constraints, or permissions.
