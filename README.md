@@ -12,6 +12,8 @@ This repository is designed to be handed to an agent with the intent of adopting
 
 For an authorized adoption task, the agent should read the specification, inspect the target project's existing instructions and verification tools, and directly implement the instruction changes within the authorized scope. Adoption does not require installing a framework or modifying application code. If the user only requests a review, explanation or evaluation, do not modify anything. Reading or encountering this repository does not by itself grant authorization to write files or execute commands. Follow applicable higher-priority instructions and permissions. See [the adoption guide](adoption/README.md).
 
+Prefer structured adoption when the target repository supports it: organize VCA into dedicated, discoverable instruction modules by concern or scope, referenced from the active agent entry point. Preserve the existing instruction hierarchy and avoid duplication. A single supported instruction file is a valid fallback for smaller repositories or agents without modular instruction support. See the [structured adoption guidance](adoption/README.md#structured-adoption).
+
 Two supported paths:
 
 - **Direct adoption:** copy [the generic instructions](adoption/agent-instructions.md), plus the [software engineering supplement](adoption/software-engineering-instructions.md) where applicable, into the project's supported instruction surface.
@@ -29,10 +31,6 @@ Example request: “Adopt VCA in this repository. Read its specification and sof
 6. [Software engineering profile](profiles/software-engineering.md)
 
 The specification is authoritative. Adoption templates are practical, non-normative translations of it; they do not supersede it. The software engineering profile is the first normative domain profile. Other domains are possible future work.
-
-## Background
-
-VCA grew from proposals to make incremental test-driven development and targeted test-effectiveness verification default behavior in coding agents: [OpenAI Codex #61850](https://github.com/openai/codex/issues/61850) and [Anthropic Claude Code #110489](https://github.com/anthropics/claude-code/issues/110489). VCA is independent of those organizations and does not imply their endorsement or adoption.
 
 ## Scope
 

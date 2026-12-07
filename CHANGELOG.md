@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Removed references to external feature proposals.
+- Added recommended structured adoption, including instruction discovery, scoping, deduplication and a single-file fallback.
+
 ## 0.1.0-draft — 2026-12-07
 
 - Initial normative core: principles, lifecycle, evidence, exceptions and conformance.

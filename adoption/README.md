@@ -7,9 +7,22 @@ This guide describes the intended use of this repository, not a command that ove
 1. Read the core specification and the relevant profile(s), using the version the user requests or the checked-out version.
 2. Inspect the target project's existing agent instruction surfaces, architecture, development commands and verification mechanisms. Preserve unrelated instructions and user work.
 3. Translate normative requirements into concise, actionable project-specific instructions. Use the existing supported instruction file; if none exists and creation is authorized, use `AGENTS.md` or another project-supported surface. Do not invent tool capabilities or test commands.
-4. Apply the changes directly within the authorized scope. Do not change application code, install tooling, alter permissions or create external resources merely to adopt VCA unless separately authorized.
+4. Prefer the structured layout described below when supported. Apply the changes directly within the authorized scope. Do not change application code, install tooling, alter permissions or create external resources merely to adopt VCA unless separately authorized.
 5. Review the resulting diff against the [conformance requirements](../specification/conformance.md). Resolve conflicting instructions within your authority or report them. Verify that documented local commands and paths exist where feasible.
 6. Report files changed, specification version and profiles, adaptation decisions, verification performed and remaining limitations. If unable to edit, provide the exact proposed patch or instructions and explain the blocker.
+
+## Structured adoption
+
+Prefer a modular, maintainable integration when the target repository and agent support it. This is a recommendation, not a mandatory directory layout or tooling dependency.
+
+- Inspect existing instruction discovery and scoping mechanisms before choosing a layout. Preserve established conventions and instruction precedence.
+- Keep shared VCA principles in one authoritative project instruction module; put domain-specific rules and local test commands in appropriately scoped modules where useful.
+- Reference these modules from the active agent instruction entry point using mechanisms the agent actually supports. A Markdown link alone is not proof that instructions will be loaded; make required reading explicit in the authorized project instructions when necessary.
+- Avoid duplicated or contradictory rules. Record the adopted VCA version and profile in a discoverable location, and keep project-specific exceptions explicit.
+- Verify that the intended instructions are reachable, applicable to the relevant work and compatible with existing rules. Do not claim automatic loading unless established.
+- If modular instructions are unsupported, prefer a concise, clearly headed section in the existing instruction file. Do not introduce unnecessary infrastructure or change application code just to achieve a modular layout.
+
+For larger repositories, a useful illustrative split is an active `AGENTS.md` entry point, a shared verification module, and a software-engineering module with local testing and isolation guidance. Use actual project conventions rather than imposing these filenames.
 
 ## Direct adoption
 
