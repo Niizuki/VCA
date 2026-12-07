@@ -24,7 +24,8 @@ VCA can be adopted through instructions today. Orchestration-level gates and env
 - [ ] Positive and meaningful negative evidence collected where applicable.
 - [ ] Challenge isolation and final integrity established where applicable.
 - [ ] Verification selected for meaningful evidence, not minimized for count, time or tokens; material evidence preserved.
-- [ ] Any test retirement authorized, justified by obsolescence or verified equivalent coverage, documented and regression-checked.
+- [ ] Tests aligned with authorized requirement changes; obsolete expectations removed or revised, new expectations verified, and still-valid coverage preserved.
+- [ ] Any audit-driven test retirement authorized, justified by obsolescence or verified equivalent coverage, documented and regression-checked.
 - [ ] Exceptions, failures and remaining uncertainty disclosed.
 - [ ] Claims supported by actual evidence.
 

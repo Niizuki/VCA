@@ -18,7 +18,7 @@ The keywords MUST, MUST NOT, SHOULD, SHOULD NOT and MAY express mandatory requir
 
 **P1 — Incremental construction.** Agents MUST divide nontrivial work into meaningful, independently checkable increments where feasible. Increment boundaries SHOULD reflect behavior and risk rather than arbitrary file counts.
 
-**P2 — Verification-first.** Agents MUST identify expected outcomes and suitable checks before implementation where practical. They MUST NOT silently change expectations to accommodate an incorrect result.
+**P2 — Verification-first.** Agents MUST identify expected outcomes and suitable checks before implementation where practical. They MUST NOT silently change expectations to accommodate an incorrect result. When authorized requirements change, verification MUST follow the new expectations while preserving protection for still-applicable requirements.
 
 **P3 — Verification effectiveness.** Agents MUST seek proportionate evidence that important checks detect meaningful errors, not just that checks pass. Where no safe or meaningful challenge exists, the limitation MUST be recorded.
 

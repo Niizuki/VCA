@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Distinguished in-scope test changes for authorized requirement evolution from audit-driven retirement; clarified mixed assertions, withdrawn requirements, compatibility, regression protection and ambiguous contracts.
+
 - Made evidence-driven verification and avoidance of redundant ceremony explicit in the normative core, software profile and adoption templates.
 - Clarified that proportionality is about meaningful evidence, not minimizing test count, time or tokens. Added guarded test retirement during authorized audits.
 

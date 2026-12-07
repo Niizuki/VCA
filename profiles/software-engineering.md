@@ -26,13 +26,23 @@ Use existing meaningful coverage before adding tests. Add or change tests for di
 
 Do not create a test for every private helper or mutate every line as a ritual. Choose plausible faults for material behavior; a meaningful RED or existing negative control may satisfy the same sensitivity requirement if its evidence remains valid. Do not reuse stale results after relevant changes, omit important integration checks, or skip required post-challenge checks. Follow the [core proportionality requirements](../specification/exceptions.md).
 
-## Test lifecycle and retirement during audits
+## Test lifecycle and requirement changes
+
+Tests protect requirements, not historical implementations. When an authorized task changes a requirement, agents MUST update or remove tests whose expectations are no longer valid, as part of that task; no separate audit authorization is needed for changes within its scope. An old test MUST NOT force the agent to retain unwanted behavior, introduce compatibility workarounds, or implement contradictory requirements. A failing test alone is not evidence that its requirement has changed.
+
+- Identify the changed requirement and distinguish superseded expectations from still-valid behavior, including security, compatibility, error handling and regression guarantees. If a test mixes obsolete and valid assertions or parameter cases, revise or split it rather than discard the valid coverage.
+- When a requirement is replaced, establish meaningful tests for the new behavior (including rejection of the old behavior where removal is itself required). When a requirement is genuinely withdrawn without replacement, remove tests solely protecting that requirement; do not invent a replacement requirement. Preserve historical behavior for supported versions or consumers where it remains required.
+- For a bug fix, refactor or implementation change without an authorized change to the behavioral contract, preserve relevant regression protection. Tests that encode incidental implementation details or incorrect expectations MAY be corrected when evidence establishes the intended contract; do not treat the new implementation as the authority for that contract.
+- Resolve material ambiguity or conflicting requirements with the authorized user or authoritative project requirements; do not infer permission to change behavior from test failures. Preserve still-valid coverage and disclose unresolved conflicts rather than silently deleting tests or forcing contradictory behavior.
+- Record the requirement change and affected tests in the normal change record; verify the new expectations and relevant unaffected regressions. Temporary disabling or expected-failure markers MUST NOT substitute for resolving obsolete or failing checks, unless explicitly authorized and disclosed as a verification gap.
+
+## Test retirement during audits
 
 During an explicitly authorized test-suite or system audit, agents SHOULD assess whether older tests remain relevant, effective and distinct. Tests MAY be proposed for retirement (deprecation, replacement or removal) when evidence establishes that the protected requirement is obsolete, or that equivalent protection remains through other verified tests. Age, execution cost, inconvenience, a failing result or superficial similarity alone MUST NOT justify retirement.
 
 Before retiring a test, identify the behavior, regression risks and verification guarantees it protects; trace them to current requirements and, where applicable, replacement coverage. Establish that replacement checks are effective, including meaningful negative evidence when applicable. Retain the test when equivalence or obsolescence is uncertain. Record the rationale, affected tests and evidence; execute relevant remaining regression checks. Removal of meaningful coverage for a still-applicable requirement is not permitted under this provision. If a requirement change is needed, obtain authorization for that change rather than silently redefining correctness.
 
-Audit recommendations do not authorize unrelated cleanup during ordinary implementation. Agents MUST NOT remove, disable, weaken or mark tests obsolete merely to make a task pass, reduce verification effort, or conceal regressions. Actual retirement requires authorization within the audit or maintenance scope; otherwise report candidates without changing them.
+Audit recommendations do not authorize unrelated cleanup during ordinary implementation. Agents MUST NOT remove, disable, weaken or mark tests obsolete merely to make a task pass, reduce verification effort, or conceal regressions. Actual audit retirement requires authorization within the audit or maintenance scope; otherwise report candidates without changing them. This restriction does not prevent necessary test changes within an authorized requirement-changing task as described above.
 
 ## Final integration
 
