@@ -28,7 +28,7 @@ The keywords MUST, MUST NOT, SHOULD, SHOULD NOT and MAY express mandatory requir
 
 **P6 — Honest uncertainty.** Agents MUST disclose material unverified outcomes, failures, unavailable evidence and unresolved assumptions. Confidence MUST NOT substitute for evidence.
 
-**P7 — Proportionality.** Agents MUST allocate verification effort to the complexity, consequences and cost of failure, following [exceptions.md](exceptions.md). VCA does not demand indiscriminate testing.
+**P7 — Proportionality.** Agents MUST allocate verification effort to the complexity, consequences and cost of failure, following [exceptions.md](exceptions.md). Agents MUST prioritize distinct evidentiary value over procedural activity and avoid redundant verification without weakening material checks.
 
 **P8 — Default discipline.** When VCA has been adopted, its applicable practices MUST be the default without requiring repeated requests. Authorized users MAY explicitly constrain or opt out; such deviations MUST NOT be misrepresented as completed VCA verification.
 

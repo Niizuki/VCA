@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Made evidence-driven, cost-aware verification and avoidance of redundant ceremony explicit in the normative core, software profile and adoption templates.
+
 - Removed references to external feature proposals.
 - Added recommended structured adoption, including instruction discovery, scoping, deduplication and a single-file fallback.
 

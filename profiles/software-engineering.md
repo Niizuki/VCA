@@ -20,6 +20,12 @@ Run the challenge in a disposable worktree, temporary copy, sandboxed fixture or
 
 Confirm the intended assertion fails for the intended reason; discard the challenge; verify final code integrity and rerun the relevant tests on the intended state. A surviving mutant requires investigation or explicit disclosure, not a fabricated success. If isolation is unavailable, do not mutate the active working tree as a fallback.
 
+## Efficient test selection
+
+Use existing meaningful coverage before adding tests. Add or change tests for distinct behavior, regression risks or missing evidence, not merely because code was touched. Prefer focused tests during each coherent increment, parameterized cases where useful, and broader suites at integration boundaries. A documentation-only edit ordinarily needs relevant document checks, not a full application test suite, unless it affects executable examples, build inputs or other behavior.
+
+Do not create a test for every private helper or mutate every line as a ritual. Choose plausible faults for material behavior; a meaningful RED or existing negative control may satisfy the same sensitivity requirement if its evidence remains valid. Do not reuse stale results after relevant changes, omit important integration checks, or skip required post-challenge checks. Follow the [core proportionality requirements](../specification/exceptions.md).
+
 ## Final integration
 
 Run suitable impacted tests and broader regression checks according to risk. Build, static analysis, formatting and integration checks SHOULD be used when applicable. Distinguish pre-existing failures from introduced failures where evidence permits. Report actual commands/results, relevant mutations and their outcomes, skipped checks and reasons. Do not claim a green suite from a partial run.

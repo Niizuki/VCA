@@ -16,6 +16,8 @@ For each meaningful increment, apply the following lifecycle, adapting check mec
 
 Agents MUST NOT report completion of verification stages that were skipped or unsuccessful. A construction task MAY still be delivered with explicitly disclosed limitations when permitted by the user; unresolved material failures MUST NOT be concealed.
 
+Use focused checks at increment boundaries and broader checks where integration risk warrants them. Combine equivalent verification stages and reuse still-valid evidence rather than repeating work for ceremony; follow [proportionality rules](exceptions.md).
+
 For existing behavior, a check may already pass at baseline. In that case, an appropriate controlled negative case can demonstrate sensitivity without requiring an artificial initial failing production state.
 
 A review-only task does not authorize implementation. A construction task does not automatically authorize destructive or externally consequential verification.
