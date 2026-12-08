@@ -21,6 +21,7 @@ Prefer a modular, maintainable integration when the target repository and agent 
 - Avoid duplicated or contradictory rules. Record the adopted VCA version and profile in a discoverable location, and keep project-specific exceptions explicit.
 - Verify that the intended instructions are reachable, applicable to the relevant work and compatible with existing rules. Do not claim automatic loading unless established.
 - If modular instructions are unsupported, prefer a concise, clearly headed section in the existing instruction file. Do not introduce unnecessary infrastructure or change application code just to achieve a modular layout.
+- Another valid structured pattern is authoring modular topic files and compiling them into one root instruction file (for example, `AGENTS.md`) guarded by a drift check, which combines modular editing with guaranteed loading across runtimes that do not follow Markdown links automatically.
 
 For larger repositories, see [the structured adoption example](../examples/structured-adoption/README.md) illustrating an active `AGENTS.md` entry point, a shared verification module, and a software-engineering module with local testing and isolation guidance. Use actual project conventions rather than imposing those filenames.
 

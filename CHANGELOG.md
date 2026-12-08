@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Documented the compiled single-root structured adoption pattern in `adoption/README.md` and behavioral vs. aesthetic UI verification separation in `profiles/software-engineering.md` and `adoption/software-engineering-instructions.md`.
 - Clarified compile-time / type-system enforcement (unrepresentable invalid states need no artificial runtime RED or mutant) and ephemeral-challenge boundaries in `profiles/software-engineering.md` and `adoption/software-engineering-instructions.md`.
 - Added copy-ready opt-in high-assurance blocks (`adoption/optional-addons.md`, dedicated under CC0 1.0 in `LICENSE.md`) and cross-linked from `README.md` and `adoption/README.md`.
 - Added root `AGENTS.md` adopting VCA `0.1.0-draft` inside the VCA repository itself.

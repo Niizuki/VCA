@@ -20,7 +20,7 @@ For behavior-changing software work, apply incremental TDD and targeted effectiv
 - **Use project mechanisms:** Follow the project's documented build, test, and isolation commands. Inspect project docs/config and report gaps rather than inventing commands.
 - **Target distinct risk:** Reuse valid existing coverage; add tests for distinct behavior, boundaries, or regression risks rather than every touched line or private helper.
 - **Avoid tautological or over-mocked tests:** Derive expected outcomes from requirements rather than copying the implementation's formula, and do not mock away the behavior under test so assertions merely echo mock setup.
-- **Scale by increment and risk:** Run focused checks during construction and broader suites at integration boundaries; use document checks for doc-only edits unless executable behavior is affected. Never skip meaningful checks to reduce test count, time, or tokens, and never reuse stale evidence. Apply justified exceptions for trivial, exploratory, unsafe, or resource-blocked checks with disclosed residual risk.
+- **Scale by increment and risk:** Run focused checks during construction and broader suites at integration boundaries; use document checks for doc-only edits unless executable behavior is affected. For UI/visual software, verify behavioral logic with deterministic headless checks or pure resolvers, reserving manual visual inspection strictly for aesthetic qualities and reporting manual checks explicitly. Never skip meaningful checks to reduce test count, time, or tokens, and never reuse stale evidence. Apply justified exceptions for trivial, exploratory, unsafe, or resource-blocked checks with disclosed residual risk.
 
 ## Authorized requirement changes
 
