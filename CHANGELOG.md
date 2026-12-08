@@ -1,6 +1,24 @@
 # Changelog
 
-## Unreleased
+## 0.1.1-draft — 2026-12-08
+
+Normative changes (new obligations, so released under a new version string per CON-VER-1):
+
+- Added stable requirement identifiers to every normative statement (`P1`–`P8`, `EXE-*`, `VER-*`, `EXC-*`, `CON-*`, `SE-*`) and documented the identifier convention in `specification/principles.md`.
+- Added CON-VER-1 (exact version strings; any normative change ships under a new version string) to `specification/conformance.md`; execution assessments now classify requirements by identifier (CON-EXE-1), and adopted instructions SHOULD cite the identifiers they translate (CON-ADO-1).
+- Added to SE-EFF-4 that isolation recipes MUST fail closed and that cleanup must not touch paths a recipe did not create.
+- Made `profiles/software-engineering.md` language-neutral (stub RED no longer described with .NET names) and replaced the default rule against committed meta-verifiers, mutation probe corpora and prose-policing regex scripts with SE-EFF-2 (challenge state is temporary; durable negative tests are ordinary tests). The stricter scaffolding limits remain available in optional add-on 4.
+
+Templates, examples and tooling:
+
+- Relicensed the whole repository under CC0 1.0 Universal (previously the specification and documentation used an attribution license, with templates and examples already under CC0); `tools/check_docs.py` now requires the CC0 URL and flags any remaining reference to the superseded license.
+- Copy-ready templates and structured-adoption example modules now cite requirement identifiers per bullet; restored rules that had drifted out of them (core template: EXE-STG-7 re-challenge, VER-NEG-2; example modules: SE-TDD-4, SE-SEL-2, SE-INT-2, EXE-STG-7).
+- Worked walkthrough: `TheoryData<decimal, …>` replaces double-typed `InlineData`; typed `PromoFailureReason` enum; PowerShell worktree recipe made fail-closed (`$ErrorActionPreference`, `$PSNativeCommandUseErrorActionPreference`), uses unique temp paths, removes only what it created, verifies the mutant applied, and checks that the intended test detected it.
+- Added `examples/conformance-report.md` (CON-EXE-1 assessment showing met, justified exception, not applicable and unknown).
+- Added `evaluation/field-notes.md` (incident record format and first real entry) and `evaluation/benchmark-design.md` (draft protocol); README's practical-experience statement is now labeled as an inferred self-assessment and points to both.
+- Added `tools/check_docs.py`, a standard-library maintenance script for this repository (links, anchors, version strings, requirement-ID coverage and parity, specification neutrality heuristic, license paths) with a seeded-fault `--self-test`; updated `AGENTS.md`, `README.md` and `ROADMAP.md` scope statements accordingly.
+
+Earlier changes since 0.1.0-draft:
 
 - Backported cross-platform/environment verification honesty, custom-guard negative self-tests vs. meta-verifier sprawl, clean-candidate tiered receipts, and interactive/hardware/timing-sensitive check boundaries into `profiles/software-engineering.md`, `adoption/software-engineering-instructions.md`, and `adoption/optional-addons.md` (blocks 4–7).
 - Added explicit guidance in `README.md`, `adoption/README.md`, and `adoption/optional-addons.md` for adopting agents to evaluate optional blocks per project and ask the user when applicability is uncertain.

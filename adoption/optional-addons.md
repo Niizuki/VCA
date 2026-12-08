@@ -1,6 +1,6 @@
 # VCA optional high-assurance add-ons (copy-ready)
 
-Optional, opt-in instruction blocks for projects with stricter assurance, architectural, multi-platform, or interactive-testing requirements (CC0 1.0 Public Domain). Default VCA (`agent-instructions.md` + `software-engineering-instructions.md`) covers general software work without requiring these blocks — cherry-pick only the sections your project needs so ordinary projects do not pay unnecessary token overhead.
+Optional, opt-in instruction blocks for projects with stricter assurance, architectural, multi-platform, or interactive-testing requirements (CC0 1.0, like the rest of this repository). Default VCA (`agent-instructions.md` + `software-engineering-instructions.md`) covers general software work without requiring these blocks — cherry-pick only the sections your project needs so ordinary projects do not pay unnecessary token overhead.
 
 **For adopting agents:** Evaluate each block below against the target repository's architecture, risk profile, and existing tooling. Adopt only the blocks that genuinely fit, omit irrelevant ones, and ask the user for input when applicability is uncertain.
 
@@ -23,7 +23,7 @@ Optional, opt-in instruction blocks for projects with stricter assurance, archit
 
 - Separate normal blocking-only PR reviews (correctness, security, and executable tests) from formal specification ratification; never trigger infinite review-and-reword cycles over non-blocking style or wording remarks.
 - Cap fresh-context milestone reviews (for example, at most one fresh-context review pass at major milestone completion); fix blocking findings with executable tests and fix trivial non-blocking remarks in-pass or record them as known limitations.
-- Once a behavioral contract is clear, proceed to schemas, code, and executable tests rather than running prose-only closure loops. Small, fast, deterministic negative self-tests proving a project-owned custom guard or validator rejects malformed input are appropriate; avoid heavyweight meta-verifier scaffolding, prose-regex policing, or coverage tracers over verification scripts.
+- Once a behavioral contract is clear, proceed to schemas, code, and executable tests rather than running prose-only closure loops. Small, fast, deterministic negative self-tests proving a project-owned custom guard or validator rejects malformed input are appropriate; avoid heavyweight meta-verifier scaffolding, committed mutation probe corpora, prose-policing regex scripts, or coverage tracers over verification scripts.
 
 ## 5. Reproducible local-gate reporting and clean-candidate receipts
 

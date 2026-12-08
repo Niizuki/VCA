@@ -1,8 +1,12 @@
 # Principles and terminology
 
-Status: normative, VCA 0.1.0-draft.
+Status: normative, VCA 0.1.1-draft.
 
 The keywords MUST, MUST NOT, SHOULD, SHOULD NOT and MAY express mandatory requirements, prohibitions, recommended practices with justified exceptions, and optional behavior, respectively. Requirements apply within authorized scope and supported capabilities; VCA never grants additional authority.
+
+## Requirement identifiers
+
+Each normative statement carries a stable identifier: `P1`–`P8` for the principles below, and `<AREA>-<TOPIC>-<n>` elsewhere (for example `VER-ISO-1` in [verification](verification.md) or `SE-EFF-2` in the [software engineering profile](../profiles/software-engineering.md)). Identifiers let conformance assessments cite exactly which requirement was met, excepted or unmet, and let copy-ready templates cite the requirements they translate so drift between them is reviewable. An identifier keeps its meaning within a version and is never reused for a different requirement; the text, not the identifier, is authoritative.
 
 ## Definitions
 
