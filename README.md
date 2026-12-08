@@ -32,11 +32,17 @@ Example request: “Adopt VCA in this repository. Read its specification and sof
 
 The specification is authoritative. Adoption templates are practical, non-normative translations of it; they do not supersede it. The software engineering profile is the first normative domain profile. Other domains are possible future work.
 
+## Examples
+
+- [Single-file AGENTS.md example](examples/AGENTS.md) — minimal fallback integration for a hypothetical `.NET` repository.
+- [Structured adoption example](examples/structured-adoption/README.md) — modular entry point plus separate core and software-engineering instruction modules.
+- [Worked walkthrough](examples/worked-walkthrough.md) — concrete C# / `.NET` increment illustrating meaningful vs. weak RED, targeted mutation in isolation, and a concise completion report.
+
 ## Practical experience, costs and limitations
 
 VCA formalizes practices that have produced very positive results in our own AI-assisted software engineering work. In our experience with these practices, we have not encountered systematic failures attributable to the approach. This is a report of practical experience, not a controlled study or independent benchmark of the specification.
 
-The principal direct costs are additional execution time and token consumption. Incremental verification, negative controls and targeted mutation testing require additional reasoning, tool execution and test runs. The magnitude of this overhead varies with the task, model and environment; VCA recommends proportionate verification rather than unnecessary ceremony. Agents should select checks for their distinct evidentiary value, reuse valid evidence and avoid redundant testing without weakening material verification. Proportionality is not a mandate to minimize test count, time or tokens: meaningful verification remains necessary even when extensive. Authorized requirement changes should update or remove superseded tests while preserving still-valid coverage; separate audit authorization is unnecessary for those in-scope changes. Authorized system audits may identify obsolete or demonstrably redundant tests for evidence-based retirement; see the [software engineering profile](profiles/software-engineering.md). See [proportionality and exceptions](specification/exceptions.md). Any savings from avoided rework are context-dependent.
+The principal direct costs are additional execution time and token consumption from incremental checks, negative controls, and targeted mutation testing. VCA addresses this through evidence-based proportionality — selecting checks for distinct evidentiary value and avoiding redundant ceremony without sacrificing material assurance. Authorized requirement changes and guarded audit-based test retirement are handled explicitly in the [software engineering profile](profiles/software-engineering.md); see [proportionality and exceptions](specification/exceptions.md) for the full normative rules. Any savings from avoided rework are context-dependent.
 
 VCA does not guarantee correctness, absence of defects, or reliable adherence to the specification. Agents may misunderstand requirements, omit steps, produce inadequate verification, or misinterpret evidence. Even faithful execution cannot establish correctness beyond the scope and quality of the available verification. These limitations apply equally to copied and adapted agent instructions. VCA is intended to improve reliability and make the basis for confidence more explicit, not to eliminate the possibility of failure or replace appropriate independent review.
 
