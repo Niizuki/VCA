@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added re-challenge invalidation after post-challenge refactors (`specification/execution.md`, `profiles/software-engineering.md`, `adoption/software-engineering-instructions.md`) and explicit anti-tautological / anti-over-mocking test rules.
+- Strengthened `specification/conformance.md` (supported module reference mechanisms, no mechanical-enforcement claims, domain-neutral checklist) and added concrete conflict-detection examples to `adoption/README.md`.
+- Wrapped the PowerShell `git worktree` recipe in `try/finally` disposal in `examples/worked-walkthrough.md` and aligned `examples/AGENTS.md` and `examples/structured-adoption/` with all profile updates.
 - Clarified fixture-local vs. executable mutant boundaries, `git worktree --detach` handling for staged/unstaged/untracked changes and sandboxed scratch paths, equivalent mutants, contract authority, and pre-existing failing baselines across `profiles/software-engineering.md`, `adoption/` templates, and `examples/`.
 - Made `specification/verification.md` domain-neutral (removing language-specific placeholder wording) and aligned `profiles/software-engineering.md` wording on targeted behavioral RED.
 - Fixed test-count arithmetic, PowerShell `git worktree` recipe, and Markdown blockquote spacing in `examples/worked-walkthrough.md`, and expanded `examples/structured-adoption/` modules to full normative parity.

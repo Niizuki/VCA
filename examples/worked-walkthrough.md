@@ -50,25 +50,28 @@ Implement the minimal validator so `dotnet test` passes (22/22: 18 baseline + 4 
 
 Two lightweight isolation options (never mutate the active working tree as a fallback):
 
-1. **Disposable `git worktree` (carrying over staged, unstaged, and untracked files):**
+1. **Disposable `git worktree` (carrying over staged, unstaged, and untracked files with guaranteed cleanup):**
    ```pwsh
    $challengeDir = "../vca-challenge" # or a gitignored local scratch path if parent dirs are sandbox-blocked
    $patchPath = "../vca-work.patch"
-   git diff HEAD --binary --output=$patchPath
-   git worktree add --detach $challengeDir HEAD
-   if ((Get-Item $patchPath).Length -gt 0) { git -C $challengeDir apply $patchPath }
-   foreach ($f in (git ls-files --others --exclude-standard)) {
-       $dest = Join-Path $challengeDir $f
-       New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
-       Copy-Item $f $dest -Force
+   try {
+       git diff HEAD --binary --output=$patchPath
+       git worktree add --detach $challengeDir HEAD
+       if ((Get-Item $patchPath).Length -gt 0) { git -C $challengeDir apply $patchPath }
+       foreach ($f in (git ls-files --others --exclude-standard)) {
+           $dest = Join-Path $challengeDir $f
+           New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
+           Copy-Item $f $dest -Force
+       }
+       # Apply the >= to > mutant in $challengeDir, run dotnet test -> fails on InlineData(100.00, true, null)
+   } finally {
+       if (Test-Path $challengeDir) { git worktree remove --force $challengeDir }
+       if (Test-Path $patchPath) { Remove-Item $patchPath -Force }
    }
-   # Apply the >= to > mutant in $challengeDir, run dotnet test -> fails on InlineData(100.00, true, null)
-   git worktree remove --force $challengeDir
-   Remove-Item $patchPath -Force
    ```
 2. **Fixture-local negative control (zero production edits, specific scope):** Appropriate when directly exercising a data-driven validator, parser, schema, or shared contract suite — for example, feeding a malformed promo-rule JSON/config fixture to a rule loader, or running a shared `IPromoPolicy` contract test suite against a faulty double. It does **not** replace an executable mutant when verifying a concrete production branch like `subtotal >= 100m` inside `PromoCodeValidator`.
 
-**Catching a surviving mutant:** Suppose a second mutant removes the `expiresAtUtc > utcNow` check in the isolated worktree and the suite still passes (`22/22`) because all existing test cases passed `futureUtc`. The surviving mutant exposed missing coverage — add 2 boundary cases for `expiresAtUtc == utcNow` (expired) and `expiresAtUtc == utcNow.AddSeconds(1)` (valid), confirm the mutant now fails for `Expired`, discard the worktree, and rerun `dotnet test` on the intact active tree (`24/24`).
+**Catching a surviving mutant:** Suppose the initial test pass focused on subtotal and overlooked an explicit expired-timestamp case, passing `futureUtc` everywhere. When a second mutant removes the `expiresAtUtc > utcNow` check in the isolated worktree, the suite still passes (`22/22`). The surviving mutant exposed missing coverage — add 2 boundary cases for `expiresAtUtc == utcNow` (expired) and `expiresAtUtc == utcNow.AddSeconds(1)` (valid), confirm the mutant now fails for `Expired`, discard the worktree, and rerun `dotnet test` on the intact active tree (`24/24`).
 
 ## 4. Concise completion report ("what good looks like")
 
