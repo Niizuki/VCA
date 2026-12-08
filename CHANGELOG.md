@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Backported cross-platform/environment verification honesty, custom-guard negative self-tests vs. meta-verifier sprawl, clean-candidate tiered receipts, and interactive/hardware/timing-sensitive check boundaries into `profiles/software-engineering.md`, `adoption/software-engineering-instructions.md`, and `adoption/optional-addons.md` (blocks 4–7).
+- Added explicit guidance in `README.md`, `adoption/README.md`, and `adoption/optional-addons.md` for adopting agents to evaluate optional blocks per project and ask the user when applicability is uncertain.
 - Documented the compiled single-root structured adoption pattern in `adoption/README.md` and behavioral vs. aesthetic UI verification separation in `profiles/software-engineering.md` and `adoption/software-engineering-instructions.md`.
 - Clarified compile-time / type-system enforcement (unrepresentable invalid states need no artificial runtime RED or mutant) and ephemeral-challenge boundaries in `profiles/software-engineering.md` and `adoption/software-engineering-instructions.md`.
 - Added copy-ready opt-in high-assurance blocks (`adoption/optional-addons.md`, dedicated under CC0 1.0 in `LICENSE.md`) and cross-linked from `README.md` and `adoption/README.md`.

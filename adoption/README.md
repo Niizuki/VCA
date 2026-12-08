@@ -6,7 +6,7 @@ This guide describes the intended use of this repository, not a command that ove
 
 1. Read the core specification and the relevant profile(s), using the version the user requests or the checked-out version.
 2. Inspect the target project's existing agent instruction surfaces, architecture, development commands and verification mechanisms. Preserve unrelated instructions and user work.
-3. Translate normative requirements into concise, actionable project-specific instructions. Use the existing supported instruction file; if none exists and creation is authorized, use `AGENTS.md` or another project-supported surface. Do not invent tool capabilities or test commands.
+3. Translate normative requirements into concise, actionable project-specific instructions. Evaluate [optional high-assurance add-ons](optional-addons.md) against the target project's architecture, risk profile, and tooling — adopting only the blocks that fit, omitting irrelevant ones, and asking the user for input when applicability is uncertain. Use the existing supported instruction file; if none exists and creation is authorized, use `AGENTS.md` or another project-supported surface. Do not invent tool capabilities or test commands.
 4. Prefer the structured layout described below when supported. Apply the changes directly within the authorized scope. Do not change application code, install tooling, alter permissions or create external resources merely to adopt VCA unless separately authorized.
 5. Review the resulting diff against the [conformance requirements](../specification/conformance.md). Resolve conflicting instructions within your authority or report them — for example, legacy rules forbidding test updates during authorized requirement changes, instructing in-place mutation of the active working tree, or blanket rules to skip slow tests without disclosing limitations. Verify that all referenced module paths and documented local commands exist where feasible.
 6. Report files changed, specification version and profiles, adaptation decisions, verification performed and remaining limitations. If unable to edit, provide the exact proposed patch or instructions and explain the blocker.
@@ -31,7 +31,7 @@ Copy [generic instructions](agent-instructions.md) into the supported project in
 
 ## Optional high-assurance add-ons
 
-Default VCA templates target general software construction without forcing high-ceremony rules onto every project. For repositories with stricter assurance, architectural, or multi-implementation needs, cherry-pick relevant prewritten blocks from [optional high-assurance add-ons](optional-addons.md) (cross-implementation parity, fail-closed authority testing, static/architectural boundary gates, bounded anti-whirlpool review caps, and reproducible local-gate reporting).
+Default VCA templates target general software construction without forcing high-ceremony rules onto every project. During adaptive adoption, agents should evaluate which prewritten blocks from [optional high-assurance add-ons](optional-addons.md) fit the target project (cross-implementation parity, fail-closed authority testing, static/architectural boundary gates, bounded anti-whirlpool review caps, reproducible local-gate/clean-candidate receipts, multi-platform evidence tracking, and interactive/hardware/timing-sensitive checks) and ask the user for input when uncertain.
 
 ## Example requests
 

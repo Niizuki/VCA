@@ -36,4 +36,4 @@ For behavior-changing software work, apply incremental TDD and targeted effectiv
 ## Final integration and reporting
 
 - **Verify integration:** Run impacted tests, risk-appropriate broader regression suites, and applicable build, static analysis, and formatting checks.
-- **Report actual evidence:** State exact commands, observed results, targeted challenges and outcomes, exact pre-existing failing test identifiers recorded at baseline (confirming no new failures were introduced and never letting them mask regressions), and skipped checks with reasons. Never claim a full-suite pass from a partial run.
+- **Report actual evidence:** State exact commands, observed results, targeted challenges and outcomes, exact pre-existing failing test identifiers recorded at baseline (confirming no new failures were introduced and never letting them mask regressions), and skipped checks with reasons. Never claim a full-suite pass from a partial run, and do not imply cross-platform or cross-environment verification from a single OS, runtime, or host run — explicitly name unexecuted target platforms or hardware.
