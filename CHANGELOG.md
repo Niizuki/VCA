@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Clarified fixture-local vs. executable mutant boundaries, `git worktree --detach` handling for staged/unstaged/untracked changes and sandboxed scratch paths, equivalent mutants, contract authority, and pre-existing failing baselines across `profiles/software-engineering.md`, `adoption/` templates, and `examples/`.
+- Made `specification/verification.md` domain-neutral (removing language-specific placeholder wording) and aligned `profiles/software-engineering.md` wording on targeted behavioral RED.
+- Fixed test-count arithmetic, PowerShell `git worktree` recipe, and Markdown blockquote spacing in `examples/worked-walkthrough.md`, and expanded `examples/structured-adoption/` modules to full normative parity.
 - Clarified absence/stub RED vs. behavioral sensitivity and documented lightweight isolation patterns in `specification/verification.md` and `profiles/software-engineering.md`.
 - Refactored copy-ready templates (`adoption/agent-instructions.md`, `adoption/software-engineering-instructions.md`) for scannable operational clarity while preserving all normative requirements.
 - Added a worked C# / `.NET` walkthrough (`examples/worked-walkthrough.md`) and a modular structured-adoption example (`examples/structured-adoption/`).

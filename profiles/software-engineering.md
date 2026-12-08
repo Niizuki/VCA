@@ -18,19 +18,19 @@ For existing passing tests, use an appropriate negative control where necessary.
 
 For material newly introduced or changed checks, agents MUST evaluate whether the check detects a plausible relevant fault, subject to the core proportionality and isolation requirements. Select focused behavioral mutants (e.g. omitted validation, wrong comparison, incorrect authorization decision, wrong mapping). Select as many distinct, meaningful challenges as necessary to establish the required sensitivity. Do not impose an arbitrary numerical cap or perform exhaustive mutation campaigns without an evidentiary reason. A previously observed targeted behavioral RED MAY suffice if it specifically establishes sensitivity to the relevant fault class; an absence/stub RED does not suffice by itself for material new behavior, and no single RED automatically proves sensitivity to other plausible defects.
 
-Prefer **fixture-local or test-injected negative controls** (for example, supplying a faulty collaborator, predicate, clock, or invalid boundary fixture without modifying production files) whenever they test the same assertion sensitivity with lower overhead. For executable code mutants, use the lightest isolated environment that faithfully evaluates the intended assertion and preserves full integrity without modifying the user's active worktree:
-- A disposable `git worktree` (note that `git worktree add` checks out a commit, so intended uncommitted changes MUST be applied into the worktree, e.g. via diff or patch, rather than testing stale `HEAD`).
-- A scoped temporary copy (excluding heavy build caches where appropriate) or a sandboxed runner/container.
+Prefer **fixture-local or test-injected negative controls** whenever they directly exercise the check under evaluation with lower overhead (for example, feeding a malformed input or fixture to a data-driven validator, parser, schema, or query, or running a shared contract suite against a faulty double). Testing a faulty fake alone does **not** prove that a concrete production branch or operator is correct; use an executable mutant when challenging specific production logic. For executable code mutants, use the lightest isolated environment that faithfully evaluates the intended assertion and preserves full integrity without modifying the user's active worktree:
+- A disposable `git worktree` (note that `git worktree add --detach` checks out a commit, so **staged changes, unstaged changes, and newly created untracked files** MUST all be carried over into the isolated copy rather than testing stale `HEAD`).
+- A scoped temporary copy (excluding heavy build caches where appropriate) or a sandboxed runner/container. When a sandbox restricts paths outside the workspace root, a gitignored local scratch path may be used provided it is cleaned up and never staged or committed.
 
 Ensure no production credentials, deployment, external writes or shared persistent state are exposed.
 
-Confirm the intended assertion fails for the intended reason; discard the challenge; verify final code integrity and rerun the relevant tests on the intended state. A surviving mutant requires investigation or explicit disclosure, not a fabricated success. If no safe isolation mechanism is available, skip the executable mutation, disclose the limitation, and never mutate the active working tree as a fallback.
+Confirm the intended assertion fails for the intended reason; discard the challenge; verify final code integrity and rerun the relevant tests on the intended state. A surviving mutant requires investigation or explicit disclosure, not a fabricated success; if a surviving mutant does not actually violate the behavioral contract (an equivalent mutant), discard it as a non-fault and select a contract-violating mutant rather than writing brittle, implementation-coupled tests merely to kill it. If no safe isolation mechanism is available, skip the executable mutation, disclose the limitation, and never mutate the active working tree as a fallback.
 
 ## Meaningful test selection
 
 Use existing meaningful coverage before adding tests. Add or change tests for distinct behavior, regression risks or missing evidence, not merely because code was touched. Prefer focused tests during each coherent increment, parameterized cases where useful, and broader suites at integration boundaries. A documentation-only edit ordinarily needs relevant document checks, not a full application test suite, unless it affects executable examples, build inputs or other behavior.
 
-Do not create a test for every private helper or mutate every line as a ritual. Choose plausible faults for material behavior; a meaningful RED or existing negative control may satisfy the same sensitivity requirement if its evidence remains valid. Do not reuse stale results after relevant changes, omit important integration checks, or skip required post-challenge checks. Follow the [core proportionality requirements](../specification/exceptions.md).
+Do not create a test for every private helper or mutate every line as a ritual. Choose plausible faults for material behavior; a targeted behavioral RED or existing negative control may satisfy the same sensitivity requirement if its evidence remains valid. Do not reuse stale results after relevant changes, omit important integration checks, or skip required post-challenge checks. Follow the [core proportionality requirements](../specification/exceptions.md).
 
 ## Test lifecycle and requirement changes
 
@@ -52,7 +52,7 @@ Audit recommendations do not authorize unrelated cleanup during ordinary impleme
 
 ## Final integration
 
-Run suitable impacted tests and broader regression checks according to risk. Build, static analysis, formatting and integration checks SHOULD be used when applicable. Distinguish pre-existing failures from introduced failures where evidence permits. Report actual commands/results, relevant mutations and their outcomes, skipped checks and reasons. Do not claim a green suite from a partial run.
+Run suitable impacted tests and broader regression checks according to risk. Build, static analysis, formatting and integration checks SHOULD be used when applicable. Record exact pre-existing failing test identifiers or errors at baseline, confirm no new failures are introduced, and never allow pre-existing failures to mask a new regression. Report actual commands/results, relevant mutations and their outcomes, skipped checks and reasons. Do not claim a green suite from a partial run.
 
 ## Project adaptation
 

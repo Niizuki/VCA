@@ -18,7 +18,7 @@ A positive check does not imply negative sensitivity. Multiple checks sharing th
 
 ## Meaningful negative evidence
 
-A challenge SHOULD represent a plausible mistake within the expected behavior: an omitted boundary check, changed predicate, incorrect mapping, known counterexample, or equivalent domain-specific fault. The check MUST detect the intended discrepancy; infrastructure failure, unrelated errors, arbitrary syntax breakage, or unrelated timeouts MUST NOT count as success. Likewise, failing solely because a target is an unimplemented stub or placeholder (for example, throwing `NotImplementedException` or returning a default value) proves that the check executes on absence, not that it detects subtle behavioral defects.
+A challenge SHOULD represent a plausible mistake within the expected behavior: an omitted boundary check, changed predicate, incorrect mapping, known counterexample, or equivalent domain-specific fault. The check MUST detect the intended discrepancy; infrastructure failure, unrelated errors, arbitrary syntax breakage, or unrelated timeouts MUST NOT count as success. Likewise, failing solely because a target is an unimplemented stub or placeholder (for example, an unimplemented placeholder error or empty default output) proves that the check executes on absence, not that it detects subtle behavioral defects.
 
 If a challenge survives, the agent MUST NOT claim that the check detects that fault. Investigate missing coverage, ambiguous requirements or an equivalent mutant. Strengthen checks only where justified by the expected behavior, and repeat as appropriate.
 
