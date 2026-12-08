@@ -11,9 +11,9 @@ For behavior-changing software work, apply incremental TDD and targeted effectiv
 ## Targeted test effectiveness and isolation
 
 - **Challenge material checks:** For material new or changed tests, verify sensitivity to plausible behavioral defects (omitted validation, wrong comparison, incorrect authorization, wrong mapping) using targeted mutants or fixture-local negative controls. Select as many distinct challenges as needed for evidence; do not impose an arbitrary cap or run exhaustive mutation campaigns without cause. Prior targeted behavioral RED may suffice for that same fault class; absence/stub RED does not.
-- **Prefer lightweight safe isolation:** Use fixture-local or test-injected negative controls whenever they establish equivalent sensitivity without touching production files. For executable mutants, use a disposable `git worktree` (apply uncommitted changes via diff/patch rather than testing stale `HEAD`), a scoped temporary copy, or a sandboxed environment.
+- **Prefer lightweight safe isolation:** Use fixture-local or test-injected negative controls whenever they directly exercise the check under evaluation (such as malformed inputs to a data-driven validator/parser/schema or a faulty double in a contract suite); testing a faulty fake alone does not prove a concrete production branch is right. For executable mutants, use a disposable `git worktree add --detach` (carry over staged changes, unstaged changes, and untracked files rather than testing stale `HEAD`), a scoped temporary copy, or a sandboxed environment (using a gitignored local scratch path if external paths are sandbox-restricted, cleaned up and never staged).
 - **Never mutate the active working tree:** Never use the user's active working tree as a fallback if isolation is unavailable. Prevent external writes, deployments, credential exposure, and persistent side effects, and preserve uncommitted user changes.
-- **Verify, dispose, and confirm integrity:** Confirm the intended assertion catches the intended fault (not a compile or unrelated error), discard challenge state even on failure, confirm final code integrity, and rerun relevant tests. Report surviving mutants or unavailable isolation honestly.
+- **Verify, dispose, and confirm integrity:** Confirm the intended assertion catches the intended fault (not a compile or unrelated error), discard challenge state even on failure, confirm final code integrity, and rerun relevant tests. Report surviving mutants or unavailable isolation honestly; if a surviving mutant does not violate the behavioral contract (an equivalent mutant), discard it and pick a contract-violating mutant rather than writing brittle implementation-coupled tests.
 
 ## Meaningful test selection
 
@@ -25,7 +25,7 @@ For behavior-changing software work, apply incremental TDD and targeted effectiv
 
 - **Update superseded tests in-scope:** When an authorized task changes a requirement, update or remove obsolete tests directly within that task (no separate audit needed). Never keep unwanted behavior or add workarounds solely to pass old tests.
 - **Preserve unaffected coverage:** Split mixed tests to retain still-valid assertions, compatibility guarantees, and unrelated regression checks. Test replacement behavior (including rejection of old behavior where required); remove tests for genuinely withdrawn requirements without inventing replacements.
-- **Never guess contract changes:** A failing test alone is not proof that a requirement changed. Resolve material ambiguity with the user or authoritative docs, record the change, and never conceal failures using skipped or expected-failure markers unless explicitly authorized and disclosed.
+- **Never guess contract changes:** A failing test alone is not proof that a requirement changed. Resolve material ambiguity with the user or authoritative docs, record the change, and never conceal failures using skipped or expected-failure markers unless explicitly authorized and disclosed. Incidental or incorrect tests may be corrected when evidence establishes the intended contract; never treat the new implementation itself as the contract authority.
 
 ## Authorized audit test retirement
 
@@ -35,4 +35,4 @@ For behavior-changing software work, apply incremental TDD and targeted effectiv
 ## Final integration and reporting
 
 - **Verify integration:** Run impacted tests, risk-appropriate broader regression suites, and applicable build, static analysis, and formatting checks.
-- **Report actual evidence:** State exact commands, observed results, targeted challenges and outcomes, pre-existing vs. introduced failures, and skipped checks with reasons. Never claim a full-suite pass from a partial run.
+- **Report actual evidence:** State exact commands, observed results, targeted challenges and outcomes, exact pre-existing failing test identifiers recorded at baseline (confirming no new failures were introduced and never letting them mask regressions), and skipped checks with reasons. Never claim a full-suite pass from a partial run.

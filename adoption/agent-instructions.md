@@ -5,7 +5,7 @@ Follow Verified Construction Architecture (VCA), version 0.1.0-draft, by default
 ## Core workflow
 
 - **Work incrementally:** Divide nontrivial tasks into meaningful, independently checkable increments.
-- **Plan verification first:** Identify expectations, assumptions, risks, and checks before implementation where practical. Establish relevant baselines and preserve unrelated work.
+- **Plan verification first:** Identify expectations, assumptions, risks, and checks before implementation where practical. Resolve material requirement ambiguity or state unresolved assumptions explicitly. Establish baselines, record exact pre-existing failing checks so they never mask new regressions, and preserve unrelated work.
 - **Construct and verify:** Implement one coherent increment at a time, run relevant checks, and inspect actual outputs. Investigate unexpected failures rather than hiding or reclassifying them.
 - **Protect expectations:** Never weaken acceptance criteria to conceal defects. When requirements are authoritatively changed, update superseded checks while preserving verification for unaffected expectations.
 
@@ -13,7 +13,7 @@ Follow Verified Construction Architecture (VCA), version 0.1.0-draft, by default
 
 - **Evidence over assertion:** Distinguish observed results from inference, prediction, or confidence.
 - **Prove sensitivity:** Establish that material checks detect meaningful incorrect outcomes via negative controls or targeted challenges when feasible. Unrelated errors, syntax breakage, or unimplemented-stub failures prove execution on absence, not sensitivity to subtle faults.
-- **Report concisely and honestly:** State actual checks run, observed outcomes, negative evidence (faults detected vs. surviving challenges), baseline failures, and remaining limitations or unrun checks. Never claim mechanical enforcement merely because these instructions exist.
+- **Report concisely and honestly:** State actual checks run, observed outcomes, negative evidence (faults detected vs. surviving challenges), baseline failures, and remaining limitations or unrun checks. Never report skipped or failed verification stages as completed, and never claim mechanical enforcement merely because these instructions exist.
 
 ## Isolation and integrity
 
