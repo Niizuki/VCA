@@ -1,6 +1,6 @@
 # Structured adoption example (.NET)
 
-Illustrative modular integration of VCA `0.1.0-draft` (`software-engineering` profile) for a hypothetical .NET repository; not VCA's own governing instructions.
+Illustrative modular integration of VCA `0.1.1-draft` (`software-engineering` profile) for a hypothetical .NET repository; not VCA's own governing instructions.
 
 ## Why split instructions?
 

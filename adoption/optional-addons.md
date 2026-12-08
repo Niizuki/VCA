@@ -23,7 +23,7 @@ Optional, opt-in instruction blocks for projects with stricter assurance, archit
 
 - Separate normal blocking-only PR reviews (correctness, security, and executable tests) from formal specification ratification; never trigger infinite review-and-reword cycles over non-blocking style or wording remarks.
 - Cap fresh-context milestone reviews (for example, at most one fresh-context review pass at major milestone completion); fix blocking findings with executable tests and fix trivial non-blocking remarks in-pass or record them as known limitations.
-- Once a behavioral contract is clear, proceed to schemas, code, and executable tests rather than running prose-only closure loops. Small, fast, deterministic negative self-tests proving a project-owned custom guard or validator rejects malformed input are appropriate; avoid heavyweight meta-verifier scaffolding, prose-regex policing, or coverage tracers over verification scripts.
+- Once a behavioral contract is clear, proceed to schemas, code, and executable tests rather than running prose-only closure loops. Small, fast, deterministic negative self-tests proving a project-owned custom guard or validator rejects malformed input are appropriate; avoid heavyweight meta-verifier scaffolding, committed mutation probe corpora, prose-policing regex scripts, or coverage tracers over verification scripts.
 
 ## 5. Reproducible local-gate reporting and clean-candidate receipts
 
