@@ -1,6 +1,6 @@
 # VCA optional high-assurance add-ons (copy-ready)
 
-Optional, opt-in instruction blocks for projects with stricter assurance, architectural, multi-platform, or interactive-testing requirements (CC0 1.0 Public Domain). Default VCA (`agent-instructions.md` + `software-engineering-instructions.md`) covers general software work without requiring these blocks — cherry-pick only the sections your project needs so ordinary projects do not pay unnecessary token overhead.
+Optional, opt-in instruction blocks for projects with stricter assurance, architectural, multi-platform, or interactive-testing requirements (CC0 1.0, like the rest of this repository). Default VCA (`agent-instructions.md` + `software-engineering-instructions.md`) covers general software work without requiring these blocks — cherry-pick only the sections your project needs so ordinary projects do not pay unnecessary token overhead.
 
 **For adopting agents:** Evaluate each block below against the target repository's architecture, risk profile, and existing tooling. Adopt only the blocks that genuinely fit, omit irrelevant ones, and ask the user for input when applicability is uncertain.
 

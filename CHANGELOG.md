@@ -11,6 +11,7 @@ Normative changes (new obligations, so released under a new version string per C
 
 Templates, examples and tooling:
 
+- Relicensed the whole repository under CC0 1.0 Universal (previously the specification and documentation used an attribution license, with templates and examples already under CC0); `tools/check_docs.py` now requires the CC0 URL and flags any remaining reference to the superseded license.
 - Copy-ready templates and structured-adoption example modules now cite requirement identifiers per bullet; restored rules that had drifted out of them (core template: EXE-STG-7 re-challenge, VER-NEG-2; example modules: SE-TDD-4, SE-SEL-2, SE-INT-2, EXE-STG-7).
 - Worked walkthrough: `TheoryData<decimal, …>` replaces double-typed `InlineData`; typed `PromoFailureReason` enum; PowerShell worktree recipe made fail-closed (`$ErrorActionPreference`, `$PSNativeCommandUseErrorActionPreference`), uses unique temp paths, removes only what it created, verifies the mutant applied, and checks that the intended test detected it.
 - Added `examples/conformance-report.md` (CON-EXE-1 assessment showing met, justified exception, not applicable and unknown).

@@ -23,7 +23,8 @@ Checks (finding codes):
     ID-PARITY     an ID cited by a copy-ready template is missing from the
                   structured-adoption example modules
     NEUTRAL       language- or tool-specific term in specification/ (heuristic)
-    LICENSE       LICENSE.md names a missing path or lacks a license URL
+    LICENSE       LICENSE.md names a missing path, lacks the CC0 URL, or still
+                  references the superseded CC BY 4.0 license
 
 `git diff --check` is intentionally not duplicated here; run it separately.
 """
@@ -56,10 +57,8 @@ NEUTRAL_TERMS = re.compile(
     r"(?<![\w.])(C#|\.NET|dotnet|Python|Java|JavaScript|TypeScript|Rust|xUnit|NUnit|"
     r"pytest|Jest|NotImplementedException|PowerShell|git)(?![\w#])"
 )
-LICENSE_URLS = (
-    "https://creativecommons.org/licenses/by/4.0/legalcode",
-    "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
-)
+CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+SUPERSEDED_LICENSE = re.compile(r"CC BY|creativecommons\.org/licenses/by/")
 
 
 @dataclass(frozen=True)
@@ -204,8 +203,11 @@ def check_license(root: Path, texts: dict[Path, str]) -> list[Finding]:
     if path not in texts:
         return [Finding("LICENSE", "LICENSE.md", "file missing")]
     text = texts[path]
-    findings = [Finding("LICENSE", "LICENSE.md", f"missing license URL {url}")
-                for url in LICENSE_URLS if url not in text]
+    findings = []
+    if CC0_URL not in text:
+        findings.append(Finding("LICENSE", "LICENSE.md", f"missing license URL {CC0_URL}"))
+    if SUPERSEDED_LICENSE.search(text):
+        findings.append(Finding("LICENSE", "LICENSE.md", "references superseded CC BY 4.0 terms"))
     for named in re.findall(r"`([^`]+)`", text):
         if not (root / named.rstrip("/")).exists():
             findings.append(Finding("LICENSE", "LICENSE.md", f"names missing path {named}"))
@@ -243,10 +245,13 @@ def _bump_changelog(root: Path) -> None:
                              count=1, flags=re.M), encoding="utf-8")
 
 
-def _license_path(root: Path) -> None:
-    target = root / "LICENSE.md"
-    target.write_text(target.read_text(encoding="utf-8").replace(
-        "`adoption/optional-addons.md`", "`adoption/no-such-addons.md`", 1), encoding="utf-8")
+def _edit_license(old: str, new: str):
+    def mutate(root: Path) -> None:
+        target = root / "LICENSE.md"
+        text = target.read_text(encoding="utf-8")
+        assert old in text, f"fixture precondition: LICENSE.md contains {old!r}"
+        target.write_text(text.replace(old, new, 1), encoding="utf-8")
+    return mutate
 
 
 def _parity(root: Path) -> None:
@@ -264,7 +269,9 @@ NEGATIVE_CONTROLS = [
     ("ID-UNCOVERED", _append("specification/verification.md", "- **VER-ZZZ-1 — Synthetic.** Agents MUST test.")),
     ("ID-PARITY", _parity),
     ("NEUTRAL", _append("specification/execution.md", "Run dotnet test before completion.")),
-    ("LICENSE", _license_path),
+    ("LICENSE", _edit_license("`tools/`", "`no-such-tools/`")),
+    ("LICENSE", _edit_license(CC0_URL, "https://example.invalid/license")),
+    ("LICENSE", _append("LICENSE.md", "Also licensed under CC BY 4.0.")),
 ]
 
 
