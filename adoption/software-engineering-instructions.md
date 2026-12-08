@@ -7,7 +7,7 @@ For behavior-changing software work, apply incremental TDD and targeted effectiv
 - **Test before or alongside:** Write or update focused tests before or alongside each meaningful increment (prefer test-first). Never defer all testing until the end or weaken assertions to hide defects. [SE-TDD-1]
 - **Confirm meaningful RED:** Obtain a behavioral failure before implementing. Compile errors do not count for runtime tests; an absence/stub RED (a placeholder that raises a "not implemented" error or returns a default value) proves execution on missing behavior, not sensitivity to subtle faults. [SE-TDD-2, SE-TDD-3]
 - **Static guarantees count:** Where static typing or compile-time analysis makes an invalid state unrepresentable, that static guarantee directly satisfies the invariant without requiring an artificial runtime RED test or runtime mutant. [SE-TDD-4]
-- **Implement and refactor:** Make tests GREEN with the smallest coherent change, then refactor while keeping verified behavior intact. Reproduce bugs with regression tests before fixing; protect refactors with existing or added characterization tests; use a negative control for checks that already pass. [SE-TDD-1, SE-TDD-5]
+- **Implement and refactor:** Make tests GREEN with the smallest coherent change, then refactor while keeping verified behavior intact. Reproduce bugs with regression tests before fixing; protect refactors with existing or added characterization tests; use a negative control where necessary for checks that already pass. [SE-TDD-1, SE-TDD-5]
 
 ## Targeted test effectiveness and isolation
 
