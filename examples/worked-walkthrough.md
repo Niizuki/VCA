@@ -99,22 +99,31 @@ Two lightweight isolation options (never mutate the active working tree as a fal
 
            # Here a failing test run is the expected outcome, so read the exit code instead of throwing.
            $PSNativeCommandUseErrorActionPreference = $false
-           $output = dotnet test $challengeDir 2>&1 | Out-String
+           $report = Join-Path $challengeDir "$id.trx"
+           dotnet test $challengeDir --results-directory $challengeDir --logger "trx;LogFileName=$id.trx"
            $exitCode = $LASTEXITCODE
            $PSNativeCommandUseErrorActionPreference = $true
 
-           if ($exitCode -eq 0) { Write-Warning 'Mutant SURVIVED: the suite passed.' }
-           elseif ($output -notmatch 'Validate_EnforcesMinimumSubtotal') {
-               Write-Warning 'Suite failed, but not on the targeted test; inspect before counting it as detection.'
+           $caseName = 'Validate_EnforcesMinimumSubtotal(100.00m,True,null)'
+           [xml]$run = Get-Content -Raw -LiteralPath $report
+           $case = @($run.TestRun.Results.UnitTestResult | Where-Object testName -CEQ $caseName)
+           if ($case.Count -ne 1) { throw "Expected one result for $caseName." }
+           $message = ([string]$case[0].Output.ErrorInfo.Message).Trim() -replace '\s+', ' '
+           $expected = 'Assert.That(result.IsValid, Is.EqualTo(expectedValid)) Expected: True But was: False'
+           if ($exitCode -eq 1 -and $case[0].outcome -eq 'Failed' -and $message -ceq $expected) {
+               "Mutant detected by $caseName."
+           } elseif ($exitCode -eq 0 -and $case[0].outcome -eq 'Passed') {
+               Write-Warning 'Mutant SURVIVED: the suite and boundary case passed.'
+           } else {
+               throw "Inconclusive run. Inspect the test output for $caseName."
            }
-           else { 'Mutant detected by Validate_EnforcesMinimumSubtotal.' }
        } finally {
            Remove-Item -LiteralPath $patchPath -Force -ErrorAction SilentlyContinue
            if ($worktreeCreated) { git -C $repoRoot worktree remove --force $challengeDir }
        }
    }
    ```
-   Without the two preference lines, a failed `git worktree add` does not stop PowerShell: the script would carry on and try to mutate a path that does not exist, and `finally` could act on a directory the recipe never created. Fail-closed means a broken setup produces an error, never a result.
+   The TRX file identifies the failing NUnit case and assertion. If your adapter formats either differently, inspect its result before adapting the comparison.
 2. **Fixture-local negative control (zero production edits, specific scope):** Appropriate when directly exercising a data-driven validator, parser, schema, or shared contract suite — for example, feeding a malformed promo-rule JSON/config fixture to a rule loader, or running a shared `IPromoPolicy` contract test suite against a faulty double. It does **not** replace an executable mutant when verifying a concrete production branch like `subtotal >= 100m` inside `PromoCodeValidator`. [SE-EFF-3]
 
 **Catching a surviving mutant:** Suppose the initial test pass focused on subtotal and overlooked an explicit expired-timestamp case, passing `futureUtc` everywhere. When a second mutant removes the `expiresAtUtc > utcNow` check in the isolated worktree, the suite still passes (`22/22`). The surviving mutant exposed missing coverage — add 2 boundary cases for `expiresAtUtc == utcNow` (expired) and `expiresAtUtc == utcNow.AddSeconds(1)` (valid), confirm the mutant now fails for `Expired`, discard the worktree, and rerun `dotnet test` on the intact active tree (`24/24`). [VER-NEG-2, SE-EFF-5]
@@ -134,3 +143,13 @@ Two lightweight isolation options (never mutate the active working tree as a fal
 > **Integrity & limitations:** Disposable worktree and patch removed cleanly; `git status` verified intact; final `dotnet test` rerun passed on active working tree. Static analyzer (`dotnet format --verify-no-changes`) not run (not configured in project).
 
 For the same task assessed requirement by requirement, see the [example conformance report](conformance-report.md).
+
+### When the regression test is enough
+
+Suppose a later bug report says a promo code still works at its exact expiry time. A short completion report for that fix could read:
+
+> - Reproduced with `dotnet test --filter Validate_EnforcesUtcExpiry`. At `expiresAtUtc == utcNow`, the existing test expected `Expired` and got a valid result.
+> - Fixed the expiry comparison to require `expiresAtUtc > utcNow`.
+> - Reran the same test unchanged. The equality case and the case one second before expiry both passed.
+> - Ran the full suite with `dotnet test`: 24/24 passed.
+> - Stopped there. The pre-fix failure already showed that the test catches this exact boundary defect. [EXE-STG-7]
