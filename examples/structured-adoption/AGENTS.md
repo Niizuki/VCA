@@ -6,7 +6,7 @@ Illustrative entry point for a hypothetical .NET project adopting VCA `0.1.1-dra
 
 - Follow existing architecture and preserve unrelated user changes.
 - Build: `dotnet build`
-- Test: `dotnet test`
+- Default NUnit tests: `dotnet test --filter "TestCategory!=Interactive&TestCategory!=Benchmark"`. Tests marked `[Category("Interactive")]` or `[Category("Benchmark")]` require explicit opt-in.
 - Format check: `dotnet format --verify-no-changes`
 - **Protected paths / side effects:** Never connect tests to production databases, external payment/email endpoints, or real credentials. Use local disposable test fixtures only.
 
