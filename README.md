@@ -18,6 +18,7 @@ Two supported paths:
 
 - **Direct adoption:** copy [the generic instructions](adoption/agent-instructions.md), plus the [software engineering supplement](adoption/software-engineering-instructions.md) where applicable, into the project's supported instruction surface.
 - **Adaptive adoption:** give your agent this repository and ask it to integrate VCA into the project's existing instructions, adapting them to its architecture, test commands, and constraints while preserving normative requirements.
+- **Optional high-assurance add-ons:** projects with stricter parity, authority-boundary, architectural-graph, or anti-whirlpool needs can opt in to prewritten blocks from [optional add-ons](adoption/optional-addons.md).
 
 Example request: “Adopt VCA in this repository. Read its specification and software engineering profile, then update our existing agent instructions and verify the resulting integration.”
 

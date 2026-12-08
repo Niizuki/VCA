@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Clarified compile-time / type-system enforcement (unrepresentable invalid states need no artificial runtime RED or mutant) and ephemeral-challenge boundaries in `profiles/software-engineering.md` and `adoption/software-engineering-instructions.md`.
+- Added copy-ready opt-in high-assurance blocks (`adoption/optional-addons.md`, dedicated under CC0 1.0 in `LICENSE.md`) and cross-linked from `README.md` and `adoption/README.md`.
+- Added root `AGENTS.md` adopting VCA `0.1.0-draft` inside the VCA repository itself.
 - Added re-challenge invalidation after post-challenge refactors (`specification/execution.md`, `profiles/software-engineering.md`, `adoption/software-engineering-instructions.md`) and explicit anti-tautological / anti-over-mocking test rules.
 - Strengthened `specification/conformance.md` (supported module reference mechanisms, no mechanical-enforcement claims, domain-neutral checklist) and added concrete conflict-detection examples to `adoption/README.md`.
 - Wrapped the PowerShell `git worktree` recipe in `try/finally` disposal in `examples/worked-walkthrough.md` and aligned `examples/AGENTS.md` and `examples/structured-adoption/` with all profile updates.
