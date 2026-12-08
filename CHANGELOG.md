@@ -2,11 +2,13 @@
 
 ## Unreleased
 
+- Clarified absence/stub RED vs. behavioral sensitivity and documented lightweight isolation patterns in `specification/verification.md` and `profiles/software-engineering.md`.
+- Refactored copy-ready templates (`adoption/agent-instructions.md`, `adoption/software-engineering-instructions.md`) for scannable operational clarity while preserving all normative requirements.
+- Added a worked C# / `.NET` walkthrough (`examples/worked-walkthrough.md`) and a modular structured-adoption example (`examples/structured-adoption/`).
+- Reduced duplicated normative prose in `README.md`, finalized licensing in `LICENSE.md` (extending CC0 1.0 to `examples/`), and tidied `CHANGELOG.md`.
 - Distinguished in-scope test changes for authorized requirement evolution from audit-driven retirement; clarified mixed assertions, withdrawn requirements, compatibility, regression protection and ambiguous contracts.
-
 - Made evidence-driven verification and avoidance of redundant ceremony explicit in the normative core, software profile and adoption templates.
 - Clarified that proportionality is about meaningful evidence, not minimizing test count, time or tokens. Added guarded test retirement during authorized audits.
-
 - Removed references to external feature proposals.
 - Added recommended structured adoption, including instruction discovery, scoping, deduplication and a single-file fallback.
 

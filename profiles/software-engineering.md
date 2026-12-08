@@ -10,15 +10,21 @@ For each meaningful new or changed behavior, agents MUST identify acceptance cri
 
 RED MUST establish a relevant missing or incorrect behavior. A build or compilation failure alone does not demonstrate behavioral test sensitivity. Where a new API requires scaffolding before tests can execute, add the minimum scaffold and obtain a meaningful behavioral failure where practical.
 
+Distinguish **absence/stub RED** (failing merely because new functionality is unimplemented, such as a placeholder returning `default` or throwing `NotImplementedException`) from **targeted behavioral RED** (such as a regression test reproducing a specific defect or wrong boundary against an otherwise working implementation). Absence/stub RED confirms that the test runs and fails when behavior is missing, not that its assertions catch plausible behavioral faults.
+
 For existing passing tests, use an appropriate negative control where necessary. For bug fixes, a regression test SHOULD reproduce the defect before the fix. For refactors, preserve behavior with existing or added characterization tests. Do not weaken assertions, delete meaningful coverage or alter requirements merely to make tests pass.
 
 ## Test effectiveness
 
-For material newly introduced or changed checks, agents MUST evaluate whether the check detects a plausible relevant fault, subject to the core proportionality and isolation requirements. Select focused behavioral mutants (e.g. omitted validation, wrong comparison, incorrect authorization decision, wrong mapping). Select as many distinct, meaningful challenges as necessary to establish the required sensitivity. Do not impose an arbitrary numerical cap or perform exhaustive mutation campaigns without an evidentiary reason. A previously observed meaningful RED MAY suffice if it establishes the relevant sensitivity; it does not automatically prove sensitivity to other plausible defects.
+For material newly introduced or changed checks, agents MUST evaluate whether the check detects a plausible relevant fault, subject to the core proportionality and isolation requirements. Select focused behavioral mutants (e.g. omitted validation, wrong comparison, incorrect authorization decision, wrong mapping). Select as many distinct, meaningful challenges as necessary to establish the required sensitivity. Do not impose an arbitrary numerical cap or perform exhaustive mutation campaigns without an evidentiary reason. A previously observed targeted behavioral RED MAY suffice if it specifically establishes sensitivity to the relevant fault class; an absence/stub RED does not suffice by itself for material new behavior, and no single RED automatically proves sensitivity to other plausible defects.
 
-Run the challenge in a disposable worktree, temporary copy, sandboxed fixture or equivalent isolated environment that includes the intended uncommitted changes as needed without modifying the user's active worktree. Ensure no production credentials, deployment, external writes or shared persistent state are exposed. A fixture-local negative input that leaves executable code untouched may establish equivalent evidence when appropriate.
+Prefer **fixture-local or test-injected negative controls** (for example, supplying a faulty collaborator, predicate, clock, or invalid boundary fixture without modifying production files) whenever they test the same assertion sensitivity with lower overhead. For executable code mutants, use the lightest isolated environment that faithfully evaluates the intended assertion and preserves full integrity without modifying the user's active worktree:
+- A disposable `git worktree` (note that `git worktree add` checks out a commit, so intended uncommitted changes MUST be applied into the worktree, e.g. via diff or patch, rather than testing stale `HEAD`).
+- A scoped temporary copy (excluding heavy build caches where appropriate) or a sandboxed runner/container.
 
-Confirm the intended assertion fails for the intended reason; discard the challenge; verify final code integrity and rerun the relevant tests on the intended state. A surviving mutant requires investigation or explicit disclosure, not a fabricated success. If isolation is unavailable, do not mutate the active working tree as a fallback.
+Ensure no production credentials, deployment, external writes or shared persistent state are exposed.
+
+Confirm the intended assertion fails for the intended reason; discard the challenge; verify final code integrity and rerun the relevant tests on the intended state. A surviving mutant requires investigation or explicit disclosure, not a fabricated success. If no safe isolation mechanism is available, skip the executable mutation, disclose the limitation, and never mutate the active working tree as a fallback.
 
 ## Meaningful test selection
 

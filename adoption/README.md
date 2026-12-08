@@ -22,11 +22,11 @@ Prefer a modular, maintainable integration when the target repository and agent 
 - Verify that the intended instructions are reachable, applicable to the relevant work and compatible with existing rules. Do not claim automatic loading unless established.
 - If modular instructions are unsupported, prefer a concise, clearly headed section in the existing instruction file. Do not introduce unnecessary infrastructure or change application code just to achieve a modular layout.
 
-For larger repositories, a useful illustrative split is an active `AGENTS.md` entry point, a shared verification module, and a software-engineering module with local testing and isolation guidance. Use actual project conventions rather than imposing these filenames.
+For larger repositories, see [the structured adoption example](../examples/structured-adoption/README.md) illustrating an active `AGENTS.md` entry point, a shared verification module, and a software-engineering module with local testing and isolation guidance. Use actual project conventions rather than imposing those filenames.
 
 ## Direct adoption
 
-Copy [generic instructions](agent-instructions.md) into the supported project instruction surface and append [software engineering instructions](software-engineering-instructions.md) for software projects. Adapt project-specific commands and constraints as appropriate. The templates are designed to stand alone but the full specification remains authoritative. See [the AGENTS.md example](../examples/AGENTS.md).
+Copy [generic instructions](agent-instructions.md) into the supported project instruction surface and append [software engineering instructions](software-engineering-instructions.md) for software projects. Adapt project-specific commands and constraints as appropriate. The templates are designed to stand alone but the full specification remains authoritative. See [the single-file AGENTS.md example](../examples/AGENTS.md) and [the worked C# / .NET walkthrough](../examples/worked-walkthrough.md).
 
 ## Example requests
 

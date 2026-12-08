@@ -1,16 +1,38 @@
 # VCA software engineering supplement (copy-ready)
 
-For behavior-changing software work, apply incremental TDD by default:
+For behavior-changing software work, apply incremental TDD and targeted effectiveness checks by default:
 
-1. Define the expected behavior and focused checks. Inspect the relevant baseline and preserve unrelated changes.
-2. Write or update tests before or alongside each meaningful increment, preferably before implementation. Obtain a meaningful behavioral RED where practical; a compilation error alone does not count. For a bug fix, reproduce the bug with a regression test where feasible.
-3. Implement the increment, confirm GREEN and refactor while retaining verified behavior. Do not postpone all testing until the end or weaken tests to hide defects.
-4. For material new or changed checks, establish sensitivity to plausible behavioral defects. Select targeted mutants or equivalent negative controls, such as omitted validation or incorrect comparisons. Prior meaningful RED evidence may suffice where it establishes the same sensitivity.
-5. Use disposable isolated worktrees, copies, fixtures or equivalent safe mechanisms for deliberately incorrect executable variants; never mutate the user's active working tree as a fallback. Prevent external writes, deployments, credential exposure and persistent side effects. Preserve uncommitted user changes. Verify the intended assertion detects the intended fault, not a compile error or unrelated failure. Discard the mutation even on failure, confirm final integrity and rerun relevant checks. Report surviving mutants or unsafe/unavailable isolation honestly.
-6. Run impacted tests and appropriate broader regression/build/static checks. Report actual commands, results, targeted challenges, pre-existing failures and skipped checks. Do not claim full-suite success from partial runs.
+## Incremental TDD
 
-Use the project's documented build and test commands and isolation mechanisms. If unknown, inspect project documentation/configuration and record unresolved gaps rather than inventing them. Use existing coverage where sufficient; add tests for distinct behavior or missing evidence, not every changed line or private helper. Run focused tests during construction and broader suites at risk-appropriate boundaries; batch compatible checks and reuse valid negative evidence. For documentation-only changes, prefer relevant document checks unless executable behavior is affected. Avoid redundant tests and mutations; never reuse stale evidence or skip required final-state checks. Do not require exhaustive mutation testing or arbitrary coverage thresholds. Apply justified exceptions for trivial, exploratory or unsafe checks, or actual resource constraints that prevent execution; disclose residual risk. Meaningful checks must not be skipped merely to reduce test count, time or tokens.
+- **Test before or alongside:** Write or update focused tests before or alongside each meaningful increment (prefer test-first). Never defer all testing until the end or weaken assertions to hide defects.
+- **Confirm meaningful RED:** Obtain a behavioral failure before implementing. Compile errors do not count; an absence/stub RED (e.g., `NotImplementedException` or `default` return) proves execution on missing behavior, not sensitivity to subtle faults.
+- **Implement and refactor:** Make tests GREEN with the smallest coherent change, then refactor while keeping verified behavior intact. Reproduce bugs with regression tests before fixing; protect refactors with existing or added characterization tests.
 
-When an authorized task changes requirements, update or remove tests for superseded expectations within that task; no separate audit is needed. Do not retain unwanted behavior or add workarounds solely to satisfy obsolete tests. Split mixed tests to preserve still-valid assertions, test replacement behavior (including absence of old behavior if required), and remove tests for genuinely withdrawn requirements without inventing replacements. Preserve supported compatibility and unaffected regressions. A failure alone does not establish a requirement change; resolve material ambiguity and distinguish incorrect implementation-specific tests from legitimate behavioral requirements. Record the change and run relevant regression checks. Do not hide failures with skipped or expected-failure markers.
+## Targeted test effectiveness and isolation
 
-During authorized system or test-suite audits, assess older tests for possible retirement only on evidence of obsolete requirements or verified equivalent coverage. Trace protected behavior and regression risks, verify replacement effectiveness where applicable, retain uncertain cases, document the rationale and run relevant regression checks. Never remove or weaken tests to make work pass or reduce effort. Outside authorized audit retirement scope, report unrelated retirement candidates without changing them; this does not restrict necessary test changes for authorized requirement changes.
+- **Challenge material checks:** For material new or changed tests, verify sensitivity to plausible behavioral defects (omitted validation, wrong comparison, incorrect authorization, wrong mapping) using targeted mutants or fixture-local negative controls. Select as many distinct challenges as needed for evidence; do not impose an arbitrary cap or run exhaustive mutation campaigns without cause. Prior targeted behavioral RED may suffice for that same fault class; absence/stub RED does not.
+- **Prefer lightweight safe isolation:** Use fixture-local or test-injected negative controls whenever they establish equivalent sensitivity without touching production files. For executable mutants, use a disposable `git worktree` (apply uncommitted changes via diff/patch rather than testing stale `HEAD`), a scoped temporary copy, or a sandboxed environment.
+- **Never mutate the active working tree:** Never use the user's active working tree as a fallback if isolation is unavailable. Prevent external writes, deployments, credential exposure, and persistent side effects, and preserve uncommitted user changes.
+- **Verify, dispose, and confirm integrity:** Confirm the intended assertion catches the intended fault (not a compile or unrelated error), discard challenge state even on failure, confirm final code integrity, and rerun relevant tests. Report surviving mutants or unavailable isolation honestly.
+
+## Meaningful test selection
+
+- **Use project mechanisms:** Follow the project's documented build, test, and isolation commands. Inspect project docs/config and report gaps rather than inventing commands.
+- **Target distinct risk:** Reuse valid existing coverage; add tests for distinct behavior, boundaries, or regression risks rather than every touched line or private helper.
+- **Scale by increment and risk:** Run focused checks during construction and broader suites at integration boundaries; use document checks for doc-only edits unless executable behavior is affected. Never skip meaningful checks to reduce test count, time, or tokens, and never reuse stale evidence. Apply justified exceptions for trivial, exploratory, unsafe, or resource-blocked checks with disclosed residual risk.
+
+## Authorized requirement changes
+
+- **Update superseded tests in-scope:** When an authorized task changes a requirement, update or remove obsolete tests directly within that task (no separate audit needed). Never keep unwanted behavior or add workarounds solely to pass old tests.
+- **Preserve unaffected coverage:** Split mixed tests to retain still-valid assertions, compatibility guarantees, and unrelated regression checks. Test replacement behavior (including rejection of old behavior where required); remove tests for genuinely withdrawn requirements without inventing replacements.
+- **Never guess contract changes:** A failing test alone is not proof that a requirement changed. Resolve material ambiguity with the user or authoritative docs, record the change, and never conceal failures using skipped or expected-failure markers unless explicitly authorized and disclosed.
+
+## Authorized audit test retirement
+
+- **Retire only on evidence:** During an explicitly authorized audit, propose or perform test retirement only for demonstrably obsolete requirements or verified equivalent coverage — never for age, execution cost, inconvenience, a failing result, or superficial similarity alone.
+- **Trace and verify first:** Map protected behaviors and regression risks, verify replacement sensitivity, retain uncertain cases, document rationale, and run regression checks. Outside authorized audit scope, report candidates without modifying them; never remove or weaken tests to make work pass or reduce effort.
+
+## Final integration and reporting
+
+- **Verify integration:** Run impacted tests, risk-appropriate broader regression suites, and applicable build, static analysis, and formatting checks.
+- **Report actual evidence:** State exact commands, observed results, targeted challenges and outcomes, pre-existing vs. introduced failures, and skipped checks with reasons. Never claim a full-suite pass from a partial run.
