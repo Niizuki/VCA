@@ -4,7 +4,7 @@ Illustrative domain module for the hypothetical .NET project (VCA `0.1.1-draft`,
 
 ## Incremental TDD
 
-- Write or update xUnit tests before or alongside each meaningful increment (prefer test-first). Never defer all testing until the end or weaken assertions to hide defects. [SE-TDD-1]
+- Write or update NUnit tests before or alongside each meaningful increment (prefer test-first). Never defer all testing until the end or weaken assertions to hide defects. [SE-TDD-1]
 - Confirm behavioral RED before implementing (`CS*` compile errors do not count; `NotImplementedException` / `default` stub failures prove execution on absence, not sensitivity to subtle faults). [SE-TDD-2, SE-TDD-3]
 - Invalid states made unrepresentable by the type system (strongly typed IDs, non-nullable reference types with warnings as errors, exhaustive `switch` expressions over closed hierarchies) need no artificial runtime RED or mutant. [SE-TDD-4]
 - Implement the minimal change for GREEN, then refactor while preserving verified behavior. Reproduce bugs with regression tests first; protect refactors with characterization tests; use a negative control for tests that already pass. [SE-TDD-1, SE-TDD-5]

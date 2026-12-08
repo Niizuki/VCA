@@ -24,31 +24,31 @@ public sealed record ValidationResult(bool IsValid, PromoFailureReason? FailureR
 ```csharp
 // Weak absence/stub RED: fails on NotImplementedException, not on wrong logic.
 // Even a broken implementation returning new(true, null) or wrong bounds could slip past this assertion.
-[Fact]
+[Test]
 public void Validate_ReturnsResult()
 {
     var result = validator.Validate(100m, futureUtc, nowUtc);
-    Assert.NotNull(result);
+    Assert.That(result, Is.Not.Null);
 }
 
 // Meaningful RED: targets exact boundaries and distinct failure reasons (4 test cases).
-// C# attribute arguments cannot be decimal constants, so [InlineData(99.99, ...)] would pass a double
-// and depend on framework conversion; TheoryData keeps the exact decimal values typed and compile-checked.
-public static TheoryData<decimal, bool, PromoFailureReason?> SubtotalCases => new()
-{
-    { -1.00m, false, PromoFailureReason.BelowMinimumSubtotal },
-    { 0.00m, false, PromoFailureReason.BelowMinimumSubtotal },
-    { 99.99m, false, PromoFailureReason.BelowMinimumSubtotal },
-    { 100.00m, true, null },
-};
+// C# attribute arguments cannot be decimal constants, so [TestCase(99.99, ...)] would pass a double
+// and depend on framework conversion; TestCaseData<decimal, ...> keeps the exact decimal values typed at
+// compile time (NUnit checks them against the method's parameters when the test runs, not at build time).
+public static IEnumerable<TestCaseData<decimal, bool, PromoFailureReason?>> SubtotalCases =>
+[
+    new(-1.00m, false, PromoFailureReason.BelowMinimumSubtotal),
+    new(0.00m, false, PromoFailureReason.BelowMinimumSubtotal),
+    new(99.99m, false, PromoFailureReason.BelowMinimumSubtotal),
+    new(100.00m, true, null),
+];
 
-[Theory]
-[MemberData(nameof(SubtotalCases))]
+[TestCaseSource(nameof(SubtotalCases))]
 public void Validate_EnforcesMinimumSubtotal(decimal subtotal, bool expectedValid, PromoFailureReason? expectedReason)
 {
     var result = validator.Validate(subtotal, futureUtc, nowUtc);
-    Assert.Equal(expectedValid, result.IsValid);
-    Assert.Equal(expectedReason, result.FailureReason);
+    Assert.That(result.IsValid, Is.EqualTo(expectedValid));
+    Assert.That(result.FailureReason, Is.EqualTo(expectedReason));
 }
 ```
 
@@ -128,7 +128,7 @@ Two lightweight isolation options (never mutate the active working tree as a fal
 > - Final state: `dotnet test --no-restore` — 24 passed, 0 failed (4 subtotal boundary cases, 2 UTC expiry boundary cases added).
 >
 > **Negative evidence / challenges (fail-closed disposable `git worktree`, uncommitted diff & untracked files applied):**
-> - Subtotal mutant (`>=` -> `>`, applied and confirmed in the copy): caught by `Validate_EnforcesMinimumSubtotal(100.00)` (expected `IsValid=true`, got `false` / `BelowMinimumSubtotal`).
+> - Subtotal mutant (`>=` -> `>`, applied and confirmed in the copy): caught by `Validate_EnforcesMinimumSubtotal(100.00m,True,null)` (`IsValid` expected `True`, but was `False`).
 > - Expiry guard removed: initially survived; added `Validate_EnforcesUtcExpiry` (`== utcNow` / `+1s`), re-challenged in worktree, and caught (`Expired` expected).
 >
 > **Integrity & limitations:** Disposable worktree and patch removed cleanly; `git status` verified intact; final `dotnet test` rerun passed on active working tree. Static analyzer (`dotnet format --verify-no-changes`) not run (not configured in project).

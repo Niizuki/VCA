@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Non-normative changes (examples and repository hygiene; no requirement changed):
+
+- Worked walkthrough and structured-adoption example now use NUnit instead of xUnit (`[Test]`, `[TestCaseSource]` with typed `TestCaseData<decimal, …>`, constraint-model `Assert.That`); the sample report quotes NUnit's actual failure output.
+- The walkthrough's C# snippets and PowerShell worktree recipe were executed on Windows (PowerShell 7.6, .NET 10, NUnit 4.3) for the first time, including the survived, off-target, mutant-not-applied and failed-setup paths.
+- Removed a committed Python bytecode file and ignored `__pycache__/` and `*.pyc`.
+
 ## 0.1.1-draft — 2026-12-08
 
 Normative changes (new obligations, so released under a new version string per CON-VER-1):
