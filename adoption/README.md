@@ -28,6 +28,10 @@ For larger repositories, see [the structured adoption example](../examples/struc
 
 Copy [generic instructions](agent-instructions.md) into the supported project instruction surface and append [software engineering instructions](software-engineering-instructions.md) for software projects. Adapt project-specific commands and constraints as appropriate. The templates are designed to stand alone but the full specification remains authoritative. See [the single-file AGENTS.md example](../examples/AGENTS.md) and [the worked C# / .NET walkthrough](../examples/worked-walkthrough.md).
 
+## Optional high-assurance add-ons
+
+Default VCA templates target general software construction without forcing high-ceremony rules onto every project. For repositories with stricter assurance, architectural, or multi-implementation needs, cherry-pick relevant prewritten blocks from [optional high-assurance add-ons](optional-addons.md) (cross-implementation parity, fail-closed authority testing, static/architectural boundary gates, bounded anti-whirlpool review caps, and reproducible local-gate reporting).
+
 ## Example requests
 
 - “Adopt VCA in this project. Integrate its software engineering profile into our existing agent instructions and verify the changes.”
