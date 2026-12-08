@@ -6,7 +6,7 @@ VCA conformance is scoped to a specific adoption or execution and a declared spe
 
 ## Instruction adoption
 
-An instruction set conforms to VCA 0.1.0-draft when it preserves the mandatory core requirements and any declared profile requirements, identifies applicable project mechanisms and exception handling, and does not conflict with VCA's authorization or integrity boundaries. Instruction adoption is not evidence that an agent subsequently followed those instructions.
+An instruction set conforms to VCA 0.1.0-draft when it preserves the mandatory core requirements and any declared profile requirements, identifies applicable project mechanisms and exception handling, and does not conflict with VCA's authorization or integrity boundaries. Any modular instruction files MUST be referenced through mechanisms the agent actually supports, and adopted instructions MUST NOT claim mechanical enforcement. Instruction adoption is not evidence that an agent subsequently followed those instructions.
 
 ## Execution assessment
 
@@ -24,8 +24,8 @@ VCA can be adopted through instructions today. Orchestration-level gates and env
 - [ ] Positive and meaningful negative evidence collected where applicable.
 - [ ] Challenge isolation and final integrity established where applicable.
 - [ ] Verification selected for meaningful evidence, not minimized for count, time or tokens; material evidence preserved.
-- [ ] Tests aligned with authorized requirement changes; obsolete expectations removed or revised, new expectations verified, and still-valid coverage preserved.
-- [ ] Any audit-driven test retirement authorized, justified by obsolescence or verified equivalent coverage, documented and regression-checked.
+- [ ] Checks and tests aligned with authorized requirement changes; obsolete expectations removed or revised, new expectations verified, and still-valid coverage preserved.
+- [ ] Any audit-driven check or test retirement authorized, justified by obsolescence or verified equivalent coverage, documented and regression-checked.
 - [ ] Exceptions, failures and remaining uncertainty disclosed.
 - [ ] Claims supported by actual evidence.
 
